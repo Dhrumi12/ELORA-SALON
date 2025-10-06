@@ -1,0 +1,31 @@
+document.getElementById("studentForm").addEventListener("submit", function (e) {
+  // Get form values
+  const name = document.getElementById("name").value.trim();
+  const enrollment = document.getElementById("enrollment").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const department = document.getElementById("department").value;
+
+  // Regular expressions
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const contactRegex = /^\d{10}$/;
+
+  // Validation checks
+  if (!name || !enrollment || !email || !contact || !department) {
+    alert("All fields are required.");
+    e.preventDefault();
+    return;
+  }
+
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address.");
+    e.preventDefault();
+    return;
+  }
+
+  if (!contactRegex.test(contact)) {
+    alert("Contact number must be exactly 10 digits.");
+    e.preventDefault();
+    return;
+  }
+});

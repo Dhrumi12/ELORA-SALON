@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events & Student Profiles</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section {
+      margin-top: 40px;
+    }
+
+    h2 {
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .card strong {
+      font-size: 1.1em;
+    }
+
+    .no-data {
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Events & Student Profiles</h1>
+
+  <section>
+    <h2>Event List</h2>
+    <div id="eventsContainer">
+    </div>
+  </section>
+
+  <section>
+    <h2>Student Profiles</h2>
+    <div id="studentsContainer">
+    </div>
+  </section>
+
+  <script>
+    const jsonData = {
+      "events": [
+        {
+          "title": "Math Workshop",
+          "date": "2025-08-10",
+          "location": "Room 101"
+        },
+        {
+          "title": "Science Fair",
+          "date": "2025-08-15",
+          "location": "Auditorium"
+        }
+      ],
+      "students": [
+        {
+          "name": "Alice Johnson",
+          "age": 17,
+          "class": "12A"
+        },
+        {
+          "name": "Bob Smith",
+          "age": 16,
+          "class": "11B"
+        }
+      ]
+    };
+
+    function displayEvents(events) {
+      const container = document.getElementById('eventsContainer');
+      container.innerHTML = '';
+
+      if (events.length === 0) {
+        container.innerHTML = '<p class="no-data">No events found.</p>';
+        return;
+      }
+
+      events.forEach(event => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <strong>${event.title}</strong><br>
+           Date: ${event.date}<br>
+           Location: ${event.location}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function displayStudents(students) {
+      const container = document.getElementById('studentsContainer');
+      container.innerHTML = '';
+
+      if (students.length === 0) {
+        container.innerHTML = '<p class="no-data">No student profiles found.</p>';
+        return;
+      }
+
+      students.forEach(student => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <strong>${student.name}</strong><br>
+           Age: ${student.age}<br>
+           Class: ${student.class}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.onload = function() {
+      displayEvents(jsonData.events || []);
+      displayStudents(jsonData.students || []);
+    };
+  </script>
+
+</body>
+</html>

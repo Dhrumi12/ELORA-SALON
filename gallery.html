@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery | Elora Salon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      background-color: #1c1b1f;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e2c35;
+      padding: 20px 50px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #f5d7a1;
+    }
+
+    .navbar a {
+      color: #ffffff; 
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease-in-out;
+    }
+
+    .navbar a:hover {
+      color: #f5d7a1;
+    }
+
+    .btn {
+      background-color: #f5d7a1;
+      color: #1c1b1f;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .btn:hover {
+      background-color: #ffffff;
+      color: #1c1b1f;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      height: 50vh;
+      background: linear-gradient(rgba(28,27,31,0.9), rgba(28,27,31,0.9)),
+                  url('https://i.pinimg.com/736x/f9/a0/24/f9a024e005b518f40671c3fda8fb6ebe.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .gallery-section {
+      background-color: #2e2c35;
+      padding: 60px 50px;
+    }
+
+    .gallery-section h2 {
+      text-align: center;
+      font-size: 36px;
+      color: #f5d7a1;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 15px;
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease-in-out;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    footer {
+      background-color: #2e2c35;
+      padding: 30px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-left p {
+      color: #aaa;
+      font-size: 15px;
+    }
+
+    .footer-btn {
+      background-color: #f5d7a1;
+      color: #1c1b1f;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .footer-btn:hover {
+      background-color: #fff;
+      color: #1c1b1f;
+      transform: scale(1.05);
+    }
+
+    @media screen and (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+
+    .mini-slider-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mini-slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    .mini-prev,
+    .mini-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(245, 215, 161, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #1c1b1f;
+    }
+
+    .mini-prev:hover,
+    .mini-next:hover {
+      background-color: #fff;
+    }
+
+    .mini-prev {
+      left: 10px;
+    }
+
+    .mini-next {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Elora Salon</div>
+    <nav>
+      <ul style="list-style:none; display:flex; gap:30px; padding:0; margin:0; align-items:center;">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Sign Up</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="book.html">Book Appointment</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="Franchise.html">Franchise</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Our Gallery</h1>
+      <p>A glimpse into our world of beauty & transformation.</p>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <h2>Inside Elora</h2>
+    <div class="gallery-grid">
+      
+      <div class="gallery-item">
+        <div class="mini-slider-container">
+          <img class="mini-slide" src="inteiror.jpg" alt="Salon View 1" style="display: block;">
+          <img class="mini-slide" src="interior3.jpg" alt="Salon View 2" style="display: none;">
+          <img class="mini-slide" src="interior4.jpg" alt="Salon View 3" style="display: none;">
+          <button class="mini-prev" onclick="changeMiniSlide(-1)">‹</button>
+          <button class="mini-next" onclick="changeMiniSlide(1)">›</button>
+        </div>
+      </div>
+      <div class="gallery-item"><img src="hairstyle.jpg" alt="Hair Styling"></div>
+      <div class="gallery-item"><img src="spa.jpg" alt="Facial Treatment"></div>
+      <div class="gallery-item"><img src="makeup.jpg" alt="Makeup Session"></div>
+      <div class="gallery-item"><img src="nail.jpg" alt="Nail Art"></div>
+      <div class="gallery-item"><img src="chair.avif" alt="Bridal Look"></div>
+      <div class="gallery-item"><img src="hair.webp" alt="Bridal Look"></div>
+      <div class="gallery-item"><img src="spa2.jpg" alt="Bridal Look"></div>
+      <div class="gallery-item"><img src="makeup2.jpg" alt="Bridal Look"></div>
+      <div class="gallery-item"><img src="colour.jpg" alt="Bridal Look"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <p>&copy; 2025 Elora Salon. All rights reserved.</p>
+    </div>
+    <div class="footer-right">
+      <a href="book.html" class="btn footer-btn">Book an Appointment</a>
+    </div>
+  </footer>
+
+  <script>
+    let miniIndex = 0;
+    const miniSlides = document.querySelectorAll(".mini-slide");
+
+    function showMiniSlide(index) {
+      miniSlides.forEach((slide, i) => {
+        slide.style.display = i === index ? "block" : "none";
+      });
+    }
+
+    function changeMiniSlide(step) {
+      miniIndex = (miniIndex + step + miniSlides.length) % miniSlides.length;
+      showMiniSlide(miniIndex);
+    }
+
+   
+  </script>
+</body>
+</html>

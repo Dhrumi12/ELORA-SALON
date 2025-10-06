@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elora Salon | Franchise</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero {
+      background-image: url('f7.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #f5d7a1;
+      text-align: center;
+      padding: 100px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 12px 30px;
+      background-color: #f5d7a1;
+      color: #0e0e0e;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    form input, form textarea {
+      padding: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      width: 100%;
+      box-sizing: border-box;
+      
+      height: 50px;
+      resize: vertical; 
+    }
+    form textarea {
+      height: 120px;
+      font-family: inherit;
+      font-size: 18px;
+    }
+    form input:focus, form textarea:focus {
+      border-color: #f5d7a1;
+      outline: none;
+    }
+    .error-msg {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Elora Salon</div>
+    <nav>
+      <ul style="list-style:none; display:flex; gap:30px; padding:0; margin:0; align-items:center;">
+        <li><a href="index.html" style="text-decoration:none; color:#fff; font-weight:600;">Home</a></li>
+        <li><a href="login.html" style="text-decoration:none; color:#fff; font-weight:600;">Sign Up</a></li>
+        <li><a href="about.html" style="text-decoration:none; color:#fff; font-weight:600;">About</a></li>
+        <li><a href="services.html" style="text-decoration:none; color:#fff; font-weight:600;">Services</a></li>
+        <li><a href="gallery.html" style="text-decoration:none; color:#fff; font-weight:600;">Gallery</a></li>
+        <li><a href="contact.html" style="text-decoration:none; color:#fff; font-weight:600;">Contact</a></li>
+        <li><a href="book.html" style="text-decoration:none; color:#fff; font-weight:600;">Book Appoinment</a></li>
+        <li><a href="team.html" style="text-decoration:none; color:#fff; font-weight:600;">Our Team</a></li>
+        <li><a href="testimonials.html" style="text-decoration:none; color:#fff; font-weight:600;">Testimonials</a></li>
+        <li><a href="blog.html" style="text-decoration:none; color:#fff; font-weight:600;">Blog</a></li>
+        <li><a href="Franchise.html" style="text-decoration:none; color:#fff; font-weight:600;">Franchise</a></li>
+        <li><a href="faq.html" style="text-decoration:none; color:#fff; font-weight:600;">FAQs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Partner with Elora Salon</h1>
+      <p>Join our thriving beauty empire and redefine luxury experiences in your city.</p>
+      <a href="#franchise-form" class="btn">Apply for Franchise</a>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>Why Choose Elora Franchise?</h2>
+    <div class="service-cards">
+      <div class="card">
+        <h3>Trusted Brand</h3>
+        <p>Elora is a name synonymous with beauty, elegance, and excellence since 2010.</p>
+      </div>
+      <div class="card">
+        <h3>Complete Business Support</h3>
+        <p>From setup to staff training, marketing, and operations — we’ve got you covered.</p>
+      </div>
+      <div class="card">
+        <h3>Premium Clientele</h3>
+        <p>Attract high-end customers through our strong brand reputation and quality services.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Our Franchise Partners Say</h2>
+    <blockquote>"Starting an Elora franchise was the best business decision I made. The support is exceptional." – Dhrumi K.</blockquote>
+  </section>
+
+  <section class="services" id="franchise-form">
+    <h2>Franchise Inquiry</h2>
+    <form id="franchiseForm" style="max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:15px;" novalidate>
+      <div>
+        <input type="text" id="name" placeholder="Full Name" required />
+        <div id="nameError" class="error-msg">Full Name is required and must contain only alphabets and spaces.</div>
+      </div>
+      <div>
+        <input type="email" id="email" placeholder="Email Address" required />
+        <div id="emailError" class="error-msg">Email must contain '@' and '.com'.</div>
+      </div>
+      <div>
+        <input type="tel" id="phone" placeholder="Contact Number" required />
+        <div id="phoneError" class="error-msg">Contact Number must be exactly 10 digits.</div>
+      </div>
+      <div>
+        <textarea id="message" placeholder="Tell us about your business interest" rows="5" required></textarea>
+        <div id="messageError" class="error-msg">This field is required.</div>
+      </div>
+      <button type="submit" class="btn">Submit Inquiry</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <p>&copy; 2025 Elora Salon. All rights reserved.</p>
+    </div>
+    <div class="footer-right">
+      <a href="#franchise-form" class="btn footer-btn">Become a Partner</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("franchiseForm");
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const phoneInput = document.getElementById("phone");
+      const messageInput = document.getElementById("message");
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const phoneError = document.getElementById("phoneError");
+      const messageError = document.getElementById("messageError");
+
+      function validateName() {
+        const val = nameInput.value.trim();
+        const regex = /^[A-Za-z\s]+$/;
+        if (val === "" || !regex.test(val)) {
+          return false;
+        }
+        return true;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (
+          val === "" ||
+          !val.includes("@") ||
+          !val.toLowerCase().includes(".com") ||
+          val.indexOf("@") > val.toLowerCase().indexOf(".com")
+        ) {
+          return false;
+        }
+        return true;
+      }
+
+      function validatePhone() {
+        const val = phoneInput.value.trim();
+        const regex = /^[0-9]{10}$/;
+        return regex.test(val);
+      }
+
+      function validateMessage() {
+        const val = messageInput.value.trim();
+        return val !== "";
+      }
+
+      form.addEventListener("submit", (e) => {
+        let valid = true;
+
+        if (!validateName()) {
+          nameError.style.display = "block";
+          valid = false;
+        } else {
+          nameError.style.display = "none";
+        }
+
+        if (!validateEmail()) {
+          emailError.style.display = "block";
+          valid = false;
+        } else {
+          emailError.style.display = "none";
+        }
+
+        if (!validatePhone()) {
+          phoneError.style.display = "block";
+          valid = false;
+        } else {
+          phoneError.style.display = "none";
+        }
+
+        if (!validateMessage()) {
+          messageError.style.display = "block";
+          valid = false;
+        } else {
+          messageError.style.display = "none";
+        }
+
+        if (!valid) {
+          e.preventDefault();
+          
+          const firstError = document.querySelector(".error-msg[style*='block']");
+          if (firstError) {
+            firstError.previousElementSibling.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+      
+    

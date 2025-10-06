@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQs | Elora Salon</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1c1b1f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e2c35;
+      padding: 20px 50px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #f5d7a1;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s ease-in-out;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .nav-links a:hover {
+      color: #f5d7a1;
+    }
+    .btn {
+      background-color: #f5d7a1;
+      color: #1c1b1f;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.4s ease-in-out;
+    }
+    .btn:hover {
+      background-color: #fff;
+      color: #1c1b1f;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      height: 50vh;
+      background:
+        linear-gradient(rgba(28,27,31,0.9), rgba(28,27,31,0.9)),
+        url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')
+        center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-text h1 {
+      font-size: 46px;
+      color: #f5d7a1;
+    }
+
+    .faq-section {
+      background-color: #2e2c35;
+      padding: 60px 50px;
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .faq-section h2 {
+      color: #f5d7a1;
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      background-color: #3c3a45;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      padding: 20px 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+    .faq-item:hover {
+      background-color: #494754;
+    }
+    .faq-question {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f5d7a1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #ddd;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+    .faq-item .arrow {
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    .learn-more {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #f5d7a1;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #3c3a45;
+      color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #f5d7a1;
+    }
+
+    footer {
+      background-color: #2e2c35;
+      padding: 30px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .footer-left p {
+      color: #aaa;
+      font-size: 15px;
+    }
+    .footer-btn {
+      background-color: #f5d7a1;
+      color: #1c1b1f;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.4s ease-in-out;
+    }
+    .footer-btn:hover {
+      background-color: #fff;
+      color: #1c1b1f;
+      transform: scale(1.05);
+    }
+
+    @media screen and (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+      .nav-links {
+        flex-direction: column;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Elora Salon</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Sign Up</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="book.html">Book Appointment</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Frequently Asked Questions</h1>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2>FAQs</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What are your operating hours?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        We are open Monday to Saturday from 9:00 AM to 8:00 PM.
+        <div class="learn-more" data-content="We are closed on Sundays to allow our team to rest and recharge. Special holiday hours may apply during festive seasons.">Learn more</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Do I need to book an appointment?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        Walk-ins are welcome, but appointments are recommended.
+        <div class="learn-more" data-content="To ensure timely service, we encourage online booking through our website or calling ahead, especially during weekends.">Learn more</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What safety measures are you following?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        We sanitize all tools and stations after every client.
+        <div class="learn-more" data-content="Staff members wear masks, hand sanitizer is available throughout the salon, and surfaces are cleaned hourly.">Learn more</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <p>&copy; 2025 Elora Salon. All rights reserved.</p>
+    </div>
+    <div class="footer-right">
+      <a href="book.html" class="btn footer-btn">Book an Appointment</a>
+    </div>
+  </footer>
+
+  
+  <div class="modal" id="popup-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div id="popup-content"></div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-item .faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('active');
+      });
+    });
+
+    const modal = document.getElementById('popup-modal');
+    const popupContent = document.getElementById('popup-content');
+    const closeBtn = document.querySelector('.close-modal');
+
+    document.querySelectorAll('.learn-more').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        popupContent.textContent = el.dataset.content;
+        modal.style.display = 'flex';
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

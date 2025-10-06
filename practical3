@@ -1,0 +1,5 @@
+create a user registeration page with front end validation using html and java script
+1. all input types correctly used
+2.mobile number contains digits only 10 digits only
+3.are errors appropriatly handle use alert box
+
